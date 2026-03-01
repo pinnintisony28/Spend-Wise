@@ -1,0 +1,187 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+/* ================= AUTH NAVBAR ================= */
+
+.auth-navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 15px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+
+    z-index: 1000;
+}
+
+.auth-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.auth-logo {
+    width: 40px;
+}
+
+.auth-name {
+    font-size: 20px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.brand-s {
+    color: #16a34a;
+    font-size: 24px;
+}
+
+.brand-w {
+    color: #4ce90e;
+    font-size: 24px;
+}
+
+/* Home Button */
+.home-btn {
+    padding: 8px 18px;
+    border-radius: 20px;
+    background: #16a34a;
+    color:white ;
+    text-decoration: none;
+    font-weight: 600;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    transition: 0.3s ease;
+}
+
+.home-btn:hover {
+    background: #16a34a;
+    color: white;
+}
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 80px;
+    background: linear-gradient(135deg, #e0f2fe, #dcfce7);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Soft background glow */
+body::before {
+    content: "";
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: #16a34a;
+    filter: blur(150px);
+    opacity: 0.2;
+    top: -100px;
+    left: -100px;
+}
+
+/* ================= AUTH CARD ================= */
+
+.auth-container {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 45px 40px;
+    width: 380px;
+    border-radius: 25px;
+    box-shadow: 
+        0 20px 50px rgba(0,0,0,0.08),
+        0 10px 60px rgba(22,163,74,0.08);
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    transition: 0.3s ease;
+}
+
+.auth-container:hover {
+    transform: translateY(-8px);
+}
+
+.auth-container h2 {
+    margin-bottom: 25px;
+    font-weight: 700;
+    font-size: 26px;
+    color: #0f172a;
+}
+
+/* ================= INPUTS ================= */
+
+.auth-container input {
+    width: 100%;
+    padding: 14px 18px;
+    margin-bottom: 18px;
+    border-radius: 12px;
+    border: 1px solid #d1d5db;
+    background: #f8fafc;
+    font-size: 14px;
+    transition: 0.3s ease;
+}
+
+.auth-container input:focus {
+    outline: none;
+    border-color: #16a34a;
+    background: white;
+    box-shadow: 0 0 0 4px rgba(22,163,74,0.15);
+}
+
+/* ================= BUTTON ================= */
+
+.auth-container button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    background: linear-gradient(90deg, #16a34a, #22c55e);
+    color: white;
+    border-radius: 14px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.auth-container button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(22,163,74,0.3);
+}
+
+/* ================= LINKS ================= */
+
+.auth-container p {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #475569;
+}
+
+.auth-container a {
+    color: #16a34a;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.auth-container a:hover {
+    text-decoration: underline;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 450px) {
+
+    .auth-container {
+        width: 90%;
+        padding: 35px 25px;
+    }
+
+}

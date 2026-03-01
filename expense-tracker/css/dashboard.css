@@ -1,0 +1,507 @@
+.dashboard {
+    padding: 40px 8%;
+}
+
+.summary-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.summary-cards .card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 
+        0 15px 40px rgba(0,0,0,0.05),
+        0 10px 60px rgba(22,163,74,0.08);
+    text-align: center;
+    transition: 0.3s ease;
+}
+
+.summary-cards .card:hover {
+    transform: translateY(-6px);
+}
+#totalSpent {
+    font-size: 36px;
+    font-weight: 800;
+    color: #dc2626; /* red for spent */
+    margin-top: 10px;
+}
+
+#totalCash {
+    font-size: 28px;
+    font-weight: 700;
+    color: #16a34a;
+}
+
+#remaining {
+    font-size: 28px;
+    font-weight: 700;
+    color: #0ea5e9;
+}
+#financialStatus {
+    margin-top: 10px;
+    padding: 10px 15px;
+    border-radius: 12px;
+    font-weight: 600;
+    display: inline-block;
+    background: #dcfce7;
+    color: #166534;
+}
+#differenceText {
+    margin-top: 8px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: #fef3c7;
+    color: #92400e;
+    font-weight: 600;
+}
+
+#savingsToday,
+#savingsRate {
+    font-weight: 600;
+    color: #16a34a;
+}
+
+.forms {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.forms input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.forms button {
+    width: 100%;
+}
+.history {
+    margin-top: 50px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.history ul {
+    list-style: none;
+    margin-top: 15px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.history li {
+    background: #f0fdf4;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+}
+.history button {
+    background: transparent;
+    border: none;
+    color: #dc2626;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 2px 5px;
+    transition: 0.2s;
+}
+
+.history button:hover {
+    color: #991b1b;
+    transform: scale(1.2);
+}
+/* ================= PREMIUM TABS ================= */
+/* ================= PREMIUM TABS ================= */
+
+.tabs {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 40px;
+    padding: 10px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    width: fit-content;
+}
+
+.tab-btn {
+    padding: 10px 24px;
+    border: none;
+    background: transparent;
+    color: #475569;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+/* Hover Effect */
+.tab-btn:hover {
+    background: #f0fdf4;
+    color: #16a34a;
+}
+
+/* Active Tab */
+.tab-btn.active {
+    background: linear-gradient(90deg, #16a34a, #22c55e);
+    color: white;
+    box-shadow: 0 8px 20px rgba(22,163,74,0.3);
+}
+/* ================= TAB VISIBILITY FIX ================= */
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+.chart-card {
+    margin-top: 30px;
+    text-align: center;
+}
+
+.chart-container {
+    width: 350px;
+    height: 350px;
+    margin: 0 auto;
+}
+
+.chart-container canvas {
+    width: 100% !important;
+    height: 100% !important;
+}
+#expenseCategory {
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #16a34a;
+  background-color: #f0fdf4;
+  font-size: 14px;
+}
+.overview-container {
+  display: flex;
+  gap: 50px;
+  margin-top: 30px;
+  align-items: flex-start;
+}
+
+/* LEFT SIDE */
+.overview-left {
+  flex: 1.2;
+  text-align: center;
+}
+
+.graph-title {
+  color: #16a34a;
+  margin-bottom: 20px;
+}
+
+#expenseChart {
+  max-width: 420px;
+  max-height: 420px;
+  margin: 0 auto;
+}
+
+/* RIGHT SIDE */
+.overview-right {
+  flex: 1;
+  font-size: 15px;
+  line-height: 1.9;
+  padding-right: 20px;
+}
+
+.insight-section {
+    margin-bottom: 30px;
+    padding: 20px;
+    border-radius: 18px;
+    background: white;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    transition: 0.3s;
+}
+
+.insight-section:hover {
+    transform: translateY(-4px);
+}
+
+.insight-section h3 {
+    font-size: 16px;
+    color: #16a34a;
+    margin-bottom: 10px;
+}
+
+.insight-section p {
+  margin: 4px 0;
+  font-weight: 500;
+}
+/* ================= DASHBOARD NAVBAR ================= */
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 14px 8%;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.logo-img {
+    width: 45px;
+}
+
+.brand-s {
+    color: #16a34a;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.brand-w {
+    color: #05dd05;
+    font-size: 24px;
+    font-weight: 700;
+}
+/* ================= LOGOUT BUTTON ================= */
+
+#logoutBtn {
+    padding: 8px 20px;
+    border-radius: 30px;
+    background: linear-gradient(90deg, #ef4444, #dc2626);
+    color: white;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+    box-shadow: 0 8px 20px rgba(220, 38, 38, 0.25);
+}
+
+/* Hover Effect */
+#logoutBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(220, 38, 38, 0.35);
+}
+
+/* Click Effect */
+#logoutBtn:active {
+    transform: scale(0.95);
+}
+/* ================= INCOME SECTION ================= */
+/* ================= COMPACT INCOME SECTION ================= */
+
+#income .card {
+    background: white;
+    padding: 22px 25px;   /* Reduced padding */
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    max-width: 550px;
+    margin: 0 auto;
+}
+
+#income h3 {
+    font-size: 16px;   /* Smaller heading */
+    color: #16a34a;
+    margin-bottom: 15px;
+}
+/* Apply Poppins to all buttons */
+button,
+.btn-primary,
+.btn-outline,
+.tab-btn {
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Compact Inputs */
+#income form input {
+    width: 100%;
+    padding: 10px 14px;   /* Smaller input */
+    margin-bottom: 12px;
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+    background: #f9fafb;
+    font-size: 13px;
+    transition: 0.2s ease;
+}
+
+#income form input:focus {
+    outline: none;
+    border-color: #16a34a;
+    background: white;
+}
+
+/* Compact Button */
+#income form .btn-primary {
+    width: 100%;
+    padding: 10px;
+    border-radius: 19px;
+    font-size: 13px;
+    box-shadow: none; 
+    border-color: #16a34a;  /* Remove heavy shadow */
+}
+
+/* Income History */
+#income ul {
+    list-style: none;
+    margin-top: 10px;
+    max-height: 260px;
+    overflow-y: auto;
+}
+
+#income ul li {
+    background: #f0fdf4;
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+}
+/* ================= EXPENSE SECTION ================= */
+
+#expenses .card:first-child {
+    max-width: 480px;
+    margin: 0 auto 30px auto;
+}
+
+#expenses .card:last-child {
+    max-width: 650px;
+    margin: 0 auto;
+}
+#expenses .card {
+    background: white;
+    padding: 22px 25px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+#expenses h3 {
+    font-size: 16px;
+    color: #dc2626;
+    margin-bottom: 15px;
+}
+#expenses form input,
+#expenses form select {
+    width: 100%;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    background: #f9fafb;
+    font-size: 13px;
+    transition: 0.2s ease;
+}
+
+#expenses form input:focus,
+#expenses form select:focus {
+    outline: none;
+    border-color: #dc2626;
+    background: white;
+}
+#expenses .btn-primary {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    font-size: 13px;
+    background: linear-gradient(90deg, #ef4444, #dc2626);
+    box-shadow: 0 6px 15px rgba(220,38,38,0.2);
+}
+
+#expenses .btn-primary:hover {
+    transform: translateY(-2px);
+}
+#expenses ul {
+    list-style: none;
+    margin-top: 10px;
+    max-height: 260px;
+    overflow-y: auto;
+}
+
+#expenses ul li {
+    background: #fef2f2;
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+}
+/* ================= REPORTS SECTION ================= */
+
+#reports .card {
+    max-width: 450px;
+    margin: 0 auto;
+    padding: 25px 30px;
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.05);
+}
+#reports h3 {
+    font-size: 18px;
+    color: #16a34a;
+    margin-bottom: 15px;
+}
+
+#reports h4 {
+    margin-top: 25px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: #475569;
+}
+#reports input[type="date"] {
+    width: 100%;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    background: #f9fafb;
+    font-size: 13px;
+    transition: 0.2s ease;
+}
+
+#reports input[type="date"]:focus {
+    outline: none;
+    border-color: #16a34a;
+    background: white;
+}
+#reports .btn-primary {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    font-size: 13px;
+    box-shadow: 0 6px 15px rgba(22,163,74,0.2);
+    transition: 0.3s ease;
+    border-color: #098c09;
+}
+
+#reports .btn-primary:hover {
+    transform: translateY(-2px);
+}
+/* ================= DOWNLOAD BUTTON ICON STYLE ================= */
+
+.download-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+/* ================= DATE PICKER FONT FIX ================= */
+
+input[type="date"],
+input[type="number"],
+input[type="text"],
+select,
+button {
+    font-family: 'Poppins', sans-serif;
+}
