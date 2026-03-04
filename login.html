@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - SpendWise</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+<!-- Navbar -->
+<nav class="auth-navbar">
+    <div class="auth-brand">
+        <img src="assets/logofinish.jpeg" alt="Logo" class="auth-logo">
+        <span class="auth-name">
+            <span class="brand-s">S</span>pend
+            <span class="brand-w">W</span>ise
+        </span>
+    </div>
+
+    <a href="index.html" class="home-btn">Go to Home</a>
+</nav>
+
+
+
+<div class="auth-container">
+    <h2>Login</h2>
+
+    <form id="loginForm">
+        <input type="email" id="loginEmail" placeholder="Email" required>
+        <input type="password" id="loginPassword" placeholder="Password" required>
+
+        <button type="submit">Login</button>
+    </form>
+
+    <p>Don't have an account? <a href="register.html">Register</a></p>
+</div>
+
+<script type="module" src="js/auth.js"></script>
+</body>
+</html>
