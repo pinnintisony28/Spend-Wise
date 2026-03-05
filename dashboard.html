@@ -18,7 +18,27 @@
         <span class="brand-w">W</span>ise
     </span>
 </h2>
-    <button id="logoutBtn" class="btn-outline">Logout</button>
+<div class="profile-menu">
+  <div class="profile-circle" id="profileToggle">
+    <span id="profileInitial">U</span>
+  </div>
+
+  <div class="profile-dropdown" id="profileDropdown">
+
+  <p><strong>Email:</strong> <span id="profileEmail"></span></p>
+
+  <p><strong>Account Created:</strong> <span id="profileCreated"></span></p>
+
+  <p><strong>Total Income Entries:</strong> <span id="profileIncomeCount"></span></p>
+
+  <p><strong>Total Expense Entries:</strong> <span id="profileExpenseCount"></span></p>
+
+  <p><strong>Total Transactions:</strong> <span id="profileTotalTransactions"></span></p>
+
+  <button id="logoutBtn">Logout</button>
+
+</div>
+</div>
 </nav>
 
 <section class="dashboard">
@@ -29,6 +49,7 @@
         <button class="tab-btn" data-tab="income">Income</button>
         <button class="tab-btn" data-tab="expenses">Expenses</button>
         <button class="tab-btn" data-tab="reports">Reports</button>
+        <!-- <button class="tab-btn" data-tab="profile">Profile</button> -->
     </div>
 
     <!-- Overview Section -->
@@ -166,6 +187,19 @@
      Download Date-wise PDF
 </button>
     </div>
+</div>
+<!-- Profile Section -->
+<div id="profile" class="tab-content">
+
+  <div class="card">
+    <h3>User Profile</h3>
+
+    <p><strong>Email:</strong> <span id="profileEmail"></span></p>
+    <p><strong>User ID:</strong> <span id="profileUID"></span></p>
+    <p><strong>Account Created:</strong> <span id="profileCreated"></span></p>
+
+  </div>
+
 </div>
 
 </section>

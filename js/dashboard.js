@@ -17,10 +17,12 @@ onAuthStateChanged(auth, (user) => {
   if (user) {
     currentUser = user;
     loadData();
+   
        loadIncomeHistory();
 loadExpenseHistory();
      calculateDailyInsights(); 
      calculateMonthlyAndWeeklyInsights();
+     loadUserProfile();
     
     
   } else {
@@ -570,6 +572,18 @@ document.addEventListener("DOMContentLoaded", () => {
   const fullBtn = document.getElementById("downloadFullReport");
   const dateBtn = document.getElementById("downloadDateReport");
   const today = new Date().toISOString().split("T")[0];
+  const profileToggle = document.getElementById("profileToggle");
+  const profileDropdown = document.getElementById("profileDropdown");
+
+  if (profileToggle) {
+    profileToggle.addEventListener("click", () => {
+
+      if (profileDropdown.style.display === "block") {
+        profileDropdown.style.display = "none";
+      } else {
+        profileDropdown.style.display = "block";
+      }
+    })};  
 
   document.getElementById("incomeFilterDate").value = today;
   document.getElementById("expenseFilterDate").value = today;
@@ -847,3 +861,40 @@ document.getElementById("expenseFilterDate")
   .addEventListener("change", function() {
     loadExpenseHistory(this.value);
   });
+ 
+ 
+ async function loadUserProfile() {
+
+  const user = auth.currentUser;
+  if (!user) return;
+
+  // Email
+  document.getElementById("profileEmail").innerText = user.email;
+
+  // Account creation date
+  const createdDate = new Date(user.metadata.creationTime);
+  document.getElementById("profileCreated").innerText =
+    createdDate.toLocaleDateString();
+
+  // Profile initial
+  const initial = user.email.charAt(0).toUpperCase();
+  document.getElementById("profileInitial").innerText = initial;
+
+  // Fetch income and expense counts
+  const incomeSnapshot = await getDocs(
+    collection(db, "users", user.uid, "income")
+  );
+
+  const expenseSnapshot = await getDocs(
+    collection(db, "users", user.uid, "expenses")
+  );
+
+  const incomeCount = incomeSnapshot.size;
+  const expenseCount = expenseSnapshot.size;
+  const totalTransactions = incomeCount + expenseCount;
+
+  document.getElementById("profileIncomeCount").innerText = incomeCount;
+  document.getElementById("profileExpenseCount").innerText = expenseCount;
+  document.getElementById("profileTotalTransactions").innerText = totalTransactions;
+
+}

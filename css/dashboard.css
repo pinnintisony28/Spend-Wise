@@ -573,3 +573,49 @@ button {
   outline: none;
   box-shadow: 0 0 0 2px rgba(22,163,74,0.2);
 }
+.profile-menu {
+  position: relative;
+  margin-left: auto;
+}
+
+.profile-circle {
+  width: 40px;
+  height: 40px;
+  background: #16a34a;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.profile-dropdown {
+  position: absolute;
+  right: 0;
+  top: 50px;
+  background: white;
+  padding: 15px;
+  width: 220px;
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  display: none;
+}
+
+.profile-dropdown p {
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.logout-btn {
+  margin-top: 10px;
+  width: 100%;
+  padding: 8px;
+  border: none;
+  background: #ef4444;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+}
