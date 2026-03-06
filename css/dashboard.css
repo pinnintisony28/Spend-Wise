@@ -705,3 +705,235 @@ button {
   margin-top:10px;
   font-weight:600;
 }
+/* ================= RESPONSIVE DESIGN ================= */
+
+/* Tablets (1024px and below) */
+@media (max-width: 1024px) {
+
+.dashboard {
+    padding: 30px 5%;
+}
+
+.summary-cards {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.overview-container {
+    flex-direction: column;
+    gap: 30px;
+}
+
+.overview-left,
+.overview-right {
+    width: 100%;
+}
+
+#expenseChart {
+    max-width: 350px;
+}
+
+.tabs {
+    flex-wrap: wrap;
+}
+
+.chart-container {
+    width: 300px;
+    height: 300px;
+}
+
+}
+
+
+/* Small Tablets (768px and below) */
+@media (max-width: 768px) {
+
+.navbar {
+    padding: 12px 5%;
+}
+
+.logo-img {
+    width: 35px;
+}
+
+.brand-s,
+.brand-w {
+    font-size: 20px;
+}
+
+.profile-circle {
+    width: 35px;
+    height: 35px;
+    font-size: 14px;
+}
+
+.tabs {
+    width: 100%;
+    justify-content: space-between;
+}
+
+.tab-btn {
+    flex: 1;
+    font-size: 13px;
+    padding: 8px 10px;
+}
+
+.summary-cards {
+    grid-template-columns: 1fr;
+}
+
+.overview-container {
+    flex-direction: column;
+}
+
+#expenseChart {
+    max-width: 300px;
+}
+
+.chart-container {
+    width: 260px;
+    height: 260px;
+}
+
+.forms {
+    grid-template-columns: 1fr;
+}
+
+.history {
+    grid-template-columns: 1fr;
+}
+
+#income .card,
+#expenses .card,
+#reports .card {
+    max-width: 100%;
+}
+
+.history-filter {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+}
+
+}
+
+
+/* Mobile Phones (480px and below) */
+@media (max-width: 480px) {
+
+.dashboard {
+    padding: 20px 4%;
+}
+
+.navbar {
+    padding: 10px 4%;
+}
+
+.logo {
+    font-size: 18px;
+}
+
+.logo-img {
+    width: 30px;
+}
+
+.tabs {
+    gap: 5px;
+    padding: 6px;
+}
+
+.tab-btn {
+    font-size: 12px;
+    padding: 7px 8px;
+}
+
+.summary-cards .card {
+    padding: 20px;
+}
+
+#totalSpent {
+    font-size: 28px;
+}
+
+#totalCash,
+#remaining {
+    font-size: 22px;
+}
+
+.overview-left {
+    text-align: center;
+}
+
+#expenseChart {
+    max-width: 250px;
+}
+
+.chart-container {
+    width: 220px;
+    height: 220px;
+}
+
+.insight-section {
+    padding: 15px;
+}
+
+.insight-section h3 {
+    font-size: 14px;
+}
+
+.insight-section p {
+    font-size: 13px;
+}
+
+#income form input,
+#expenses form input,
+#expenses form select {
+    font-size: 12px;
+    padding: 8px;
+}
+
+.btn-primary {
+    font-size: 12px;
+}
+
+.history li {
+    font-size: 12px;
+}
+
+.delete-income,
+.delete-expense {
+    font-size: 11px;
+}
+
+.profile-dropdown {
+    width: 180px;
+}
+
+}
+
+
+/* Extra Small Devices (360px and below) */
+
+@media (max-width: 360px) {
+
+.tabs {
+    flex-direction: column;
+}
+
+.tab-btn {
+    width: 100%;
+}
+
+#expenseChart {
+    max-width: 200px;
+}
+
+.chart-container {
+    width: 200px;
+    height: 200px;
+}
+
+.profile-dropdown {
+    right: -20px;
+}
+
+}
