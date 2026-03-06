@@ -11,18 +11,45 @@ let currentUser = null;
 let chartInstance = null;
 const incomeHistoryContainer = document.getElementById("incomeList");
 const expenseHistoryContainer = document.getElementById("expenseList");
+// Dashboard Loader
+const dashboardLoader = document.getElementById("dashboardLoader");
+
+function hideDashboardLoader() {
+  if (dashboardLoader) {
+    dashboardLoader.style.display = "none";
+  }
+}
+
+// Download Loader
+const downloadPopup = document.getElementById("downloadPopup");
+const downloadMessage = document.getElementById("downloadMessage");
+
+function showDownloadPopup(message){
+  if(downloadPopup){
+    downloadMessage.innerText = message;
+    downloadPopup.style.display = "flex";
+  }
+}
+
+function hideDownloadPopup(){
+  if(downloadPopup){
+    downloadPopup.style.display = "none";
+  }
+}
 // Protect Page
 
-onAuthStateChanged(auth, (user) => {
+onAuthStateChanged(auth, async (user) => {
   if (user) {
     currentUser = user;
-    loadData();
-   
-       loadIncomeHistory();
-loadExpenseHistory();
-     calculateDailyInsights(); 
-     calculateMonthlyAndWeeklyInsights();
-     loadUserProfile();
+
+    await loadData();
+    await loadIncomeHistory();
+    await loadExpenseHistory();
+    await calculateDailyInsights();
+    await calculateMonthlyAndWeeklyInsights();
+    await loadUserProfile();
+
+    hideDashboardLoader(); // hide animation after dashboard ready
     
     
   } else {
@@ -40,6 +67,10 @@ document.getElementById("logoutBtn").addEventListener("click", async () => {
 document.getElementById("incomeForm").addEventListener("submit", async (e) => {
   e.preventDefault();
 
+
+  const btn = document.getElementById("addIncomeBtn");
+  btn.disabled = true;
+  btn.innerText = "Adding...";
   const amount = Number(document.getElementById("incomeAmount").value);
   const date = document.getElementById("incomeDate").value;
 
@@ -48,16 +79,18 @@ document.getElementById("incomeForm").addEventListener("submit", async (e) => {
     date,
     createdAt: new Date()
   });
-
- alert("Income Added");
+ btn.disabled = false;
+  btn.innerText = "Add Cash";
 
 
 
 // Clear form
 document.getElementById("incomeForm").reset();
 
-loadData();
-loadIncomeHistory(document.getElementById("incomeFilterDate").value);
+await loadData();
+await loadIncomeHistory(document.getElementById("incomeFilterDate").value);
+await calculateDailyInsights();
+await calculateMonthlyAndWeeklyInsights();
 });
 
 
@@ -65,6 +98,10 @@ loadIncomeHistory(document.getElementById("incomeFilterDate").value);
 // Add Expense
 document.getElementById("expenseForm").addEventListener("submit", async (e) => {
   e.preventDefault();
+  const btn = document.getElementById("addExpenseBtn");
+
+btn.disabled = true;
+btn.innerText = "Adding...";
 
   const amount = Number(document.getElementById("expenseAmount").value);
   const category = document.getElementById("expenseCategory").value;
@@ -80,15 +117,17 @@ document.getElementById("expenseForm").addEventListener("submit", async (e) => {
     createdAt: new Date()
   });
 
-  alert("Expense Added");
-
+btn.disabled = false;
+btn.innerText = "Add Expense";
 
 
 // Clear form
 document.getElementById("expenseForm").reset();
 
-loadData();
-loadExpenseHistory(document.getElementById("expenseFilterDate").value);
+await loadData();
+await loadExpenseHistory(document.getElementById("expenseFilterDate").value);
+await calculateDailyInsights();
+await calculateMonthlyAndWeeklyInsights();
 });
 
 
@@ -567,38 +606,53 @@ pdfMake.createPdf(docDefinition).download(fileName);
 
 
 //Buttons for generating pdf
+// Buttons for generating pdf
 document.addEventListener("DOMContentLoaded", () => {
 
   const fullBtn = document.getElementById("downloadFullReport");
   const dateBtn = document.getElementById("downloadDateReport");
   const today = new Date().toISOString().split("T")[0];
+
   const profileToggle = document.getElementById("profileToggle");
   const profileDropdown = document.getElementById("profileDropdown");
 
-  if (profileToggle) {
-    profileToggle.addEventListener("click", () => {
-
-      if (profileDropdown.style.display === "block") {
-        profileDropdown.style.display = "none";
-      } else {
-        profileDropdown.style.display = "block";
-      }
-    })};  
+  document.getElementById("incomeDate").value = today;
+  document.getElementById("expenseDate").value = today;
 
   document.getElementById("incomeFilterDate").value = today;
   document.getElementById("expenseFilterDate").value = today;
-    window.incomeHistoryContainer = document.getElementById("incomeList");
-  window.expenseHistoryContainer = document.getElementById("expenseList");
 
-
-  if (fullBtn) {//for full report download
-    fullBtn.addEventListener("click", () => {
-      generatePDF();
+  if (profileToggle) {
+    profileToggle.addEventListener("click", () => {
+      profileDropdown.style.display =
+        profileDropdown.style.display === "block" ? "none" : "block";
     });
   }
 
-  if (dateBtn) { // for specific period
-    dateBtn.addEventListener("click", () => {
+  // FULL REPORT DOWNLOAD
+  if (fullBtn) {
+
+    fullBtn.addEventListener("click", async () => {
+
+      showDownloadPopup("Preparing your report...");
+
+      await generatePDF();
+
+      downloadMessage.innerText = "Thanks for downloading!";
+
+      setTimeout(() => {
+        hideDownloadPopup();
+      }, 2000);
+
+    });
+
+  }
+
+  // DATE REPORT DOWNLOAD
+  if (dateBtn) {
+
+    dateBtn.addEventListener("click", async () => {
+
       const fromDate = document.getElementById("fromDate").value;
       const toDate = document.getElementById("toDate").value;
 
@@ -607,12 +661,22 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
-      generatePDF(fromDate, toDate);
+      showDownloadPopup("Generating date report...");
+
+      await generatePDF(fromDate, toDate);
+
+      downloadMessage.innerText = "Thanks for downloading!";
+
+      setTimeout(() => {
+        hideDownloadPopup();
+      }, 2000);
+
     });
+
   }
 
-
 });
+
 
 //For Daily Comparision 
 async function calculateDailyInsights() {

@@ -9,6 +9,19 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 <body>
+    <!-- Dashboard Loading Animation -->
+<!-- Dashboard Loading Animation -->
+<div id="dashboardLoader" class="dashboard-loader">
+
+    <div class="loader-animation">
+        <video autoplay loop muted width="150">
+            <source src="assets/loading.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <p class="loader-text">Preparing your dashboard...</p>
+
+</div>
 
 <nav class="navbar">
     <h2 class="logo">
@@ -117,7 +130,7 @@
             <form id="incomeForm">
                 <input type="number" id="incomeAmount" placeholder="Enter Amount" required>
                 <input type="date" id="incomeDate" required>
-                <button type="submit" class="btn-primary">Add Cash</button>
+<button type="submit" id="addIncomeBtn" class="btn-primary">Add Cash</button>
             </form>
  
         </div>
@@ -151,8 +164,7 @@
   <option value="Other">Other</option>
 </select>
                 <input type="date" id="expenseDate" required>
-                <button type="submit" class="btn-primary">Add Expense</button>
-            </form>
+<button type="submit" id="addExpenseBtn" class="btn-primary">Add Expense</button>            </form>
 
         </div>
   
@@ -209,6 +221,21 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script type="module" src="js/dashboard.js"></script>
 
+
+<!-- Download Animation -->
+<div id="downloadPopup" class="download-popup">
+
+  <div class="download-box">
+
+    <video autoplay loop muted width="120">
+      <source src="assets/Dot loading with pulsing circle and successful check with confetti on complete.mp4" type="video/mp4">
+    </video>
+
+    <p id="downloadMessage">Preparing your report...</p>
+
+  </div>
+
+</div>
 
 </body>
 </html>
