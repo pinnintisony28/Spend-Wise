@@ -937,3 +937,279 @@ button {
 }
 
 }
+```css
+/* ================= ADDITIONAL MOBILE RESPONSIVENESS ================= */
+
+/* Tablets and smaller laptops */
+@media (max-width: 1024px) {
+
+    .dashboard {
+        padding: 30px 5%;
+    }
+
+    .history-header {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .profile-dropdown {
+        max-width: 90vw;
+    }
+}
+
+
+/* Mobile Devices */
+@media (max-width: 600px) {
+
+    body {
+        overflow-x: hidden;
+    }
+
+    .navbar {
+        padding: 10px 5%;
+    }
+
+    /* Dashboard spacing */
+    .dashboard {
+        padding: 20px 5%;
+    }
+
+    /* Navbar Logo */
+    .logo-img {
+        width: 32px;
+    }
+
+    .brand-s,
+    .brand-w {
+        font-size: 19px;
+    }
+
+    /* Profile */
+    .profile-menu {
+        margin-left: auto;
+    }
+
+    .profile-circle {
+        width: 36px;
+        height: 36px;
+        font-size: 14px;
+    }
+
+    /* Tabs */
+    .tabs {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        padding: 8px;
+        border-radius: 14px;
+    }
+
+    .tab-btn {
+        flex: 1 1 40%;
+        padding: 9px 10px;
+        font-size: 12px;
+        text-align: center;
+    }
+
+    /* Summary Cards */
+    .summary-cards {
+        gap: 15px;
+        margin-bottom: 30px;
+    }
+
+    .summary-cards .card {
+        padding: 20px 15px;
+    }
+
+    /* Forms */
+    .forms {
+        gap: 20px;
+    }
+
+    #income .card,
+    #expenses .card,
+    #reports .card {
+        padding: 20px 15px;
+        width: 100%;
+    }
+
+    /* Inputs */
+    #income form input,
+    #expenses form input,
+    #expenses form select,
+    #reports input[type="date"] {
+        width: 100%;
+        font-size: 13px;
+    }
+
+    /* Overview */
+    .overview-container {
+        gap: 20px;
+    }
+
+    .overview-right {
+        padding-right: 0;
+    }
+
+    /* Insight cards */
+    .insight-section {
+        padding: 15px;
+        margin-bottom: 18px;
+    }
+
+    /* History */
+    .history {
+        margin-top: 30px;
+        gap: 20px;
+    }
+
+    .history-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .history-filter {
+        width: 100%;
+    }
+
+    .history-filter input[type="date"] {
+        width: 100%;
+    }
+
+    /* Income and Expense Lists */
+    #incomeList li,
+    #expenseList li {
+        gap: 10px;
+        font-size: 12px;
+    }
+
+    /* Prevent long content from overflowing */
+    .history li {
+        word-break: break-word;
+        gap: 8px;
+    }
+
+    /* Profile dropdown */
+    .profile-dropdown {
+        width: 200px;
+        right: 0;
+    }
+
+    /* Download popup */
+    .download-box {
+        width: 90%;
+        max-width: 350px;
+        padding: 25px 20px;
+    }
+}
+
+
+/* Small Mobile Devices */
+@media (max-width: 400px) {
+
+    .dashboard {
+        padding: 15px 4%;
+    }
+
+    .navbar {
+        padding: 10px 4%;
+    }
+
+    .logo-img {
+        width: 28px;
+    }
+
+    .brand-s,
+    .brand-w {
+        font-size: 17px;
+    }
+
+    .profile-circle {
+        width: 32px;
+        height: 32px;
+        font-size: 12px;
+    }
+
+    /* Tabs become easier to click */
+    .tabs {
+        gap: 6px;
+    }
+
+    .tab-btn {
+        flex: 1 1 100%;
+        width: 100%;
+        padding: 9px;
+    }
+
+    /* Summary text */
+    #totalSpent {
+        font-size: 25px;
+    }
+
+    #totalCash,
+    #remaining {
+        font-size: 20px;
+    }
+
+    /* Charts */
+    #expenseChart {
+        width: 100% !important;
+        max-width: 230px;
+        height: auto !important;
+    }
+
+    .chart-container {
+        width: 100%;
+        max-width: 220px;
+        height: 220px;
+    }
+
+    /* Cards */
+    .summary-cards .card {
+        padding: 18px 12px;
+    }
+
+    #income .card,
+    #expenses .card,
+    #reports .card {
+        padding: 18px 12px;
+    }
+
+    /* Buttons */
+    .btn-primary,
+    #income form .btn-primary,
+    #expenses .btn-primary,
+    #reports .btn-primary {
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    /* Profile Dropdown */
+    .profile-dropdown {
+        width: 190px;
+        right: -5px;
+    }
+
+}
+
+
+/* Landscape Mobile Screens */
+@media (max-height: 600px) and (orientation: landscape) {
+
+    .dashboard {
+        padding-top: 20px;
+        padding-bottom: 30px;
+    }
+
+    .tabs {
+        margin-bottom: 20px;
+    }
+
+    .summary-cards {
+        margin-bottom: 25px;
+    }
+
+}
+```

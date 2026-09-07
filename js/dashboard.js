@@ -429,7 +429,7 @@ console.log("End:", endDate);
   console.log("🏆 Highest Category:", highestCategory);
   console.log("🏆 Highest Amount:", highestAmount);
 
-  const today = formatDateToDDMMYYYY(new Date().toISOString().split("T")[0]);
+  const today = formatDateToDDMMYYYY(new Date().toLocaleDateString("en-CA"));
   // Replace / with - for file naming
 const formattedToday = today.replaceAll("/", "-");
 
@@ -611,13 +611,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const fullBtn = document.getElementById("downloadFullReport");
   const dateBtn = document.getElementById("downloadDateReport");
-  const today = new Date().toISOString().split("T")[0];
-
+const today = new Date().toLocaleDateString("en-CA");
   const profileToggle = document.getElementById("profileToggle");
   const profileDropdown = document.getElementById("profileDropdown");
 
-  document.getElementById("incomeDate").value = today;
-  document.getElementById("expenseDate").value = today;
+ document.getElementById("incomeDate").value = new Date().toLocaleDateString("en-CA");
+document.getElementById("expenseDate").value = new Date().toLocaleDateString("en-CA");
 
   document.getElementById("incomeFilterDate").value = today;
   document.getElementById("expenseFilterDate").value = today;
@@ -852,8 +851,7 @@ async function loadIncomeHistory(selectedDate = null) {
     collection(db, "users", currentUser.uid, "income")
   );
 
-  const filterDate = selectedDate || new Date().toISOString().split("T")[0];
-
+const filterDate = selectedDate || new Date().toLocaleDateString("en-CA");
   let hasData = false;
 
   snapshot.forEach(item => {
@@ -888,8 +886,7 @@ async function loadExpenseHistory(selectedDate = null) {
     collection(db, "users", currentUser.uid, "expenses")
   );
 
-  const filterDate = selectedDate || new Date().toISOString().split("T")[0];
-
+const filterDate = selectedDate || new Date().toLocaleDateString("en-CA");
   let hasData = false;
 
   snapshot.forEach(item => {

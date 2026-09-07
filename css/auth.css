@@ -216,3 +216,143 @@ body::before {
     margin-top:10px;
     font-weight:600;
 }
+/* ================= ADDITIONAL RESPONSIVENESS ================= */
+
+/* Tablets */
+@media (max-width: 768px) {
+
+    .auth-navbar {
+        padding: 14px 6%;
+    }
+
+    .auth-container {
+        width: 85%;
+        max-width: 420px;
+        padding: 40px 30px;
+    }
+
+    body::before {
+        width: 300px;
+        height: 300px;
+    }
+}
+
+
+/* Mobile Devices */
+@media (max-width: 480px) {
+
+    .auth-navbar {
+        padding: 12px 5%;
+    }
+
+    .auth-logo {
+        width: 34px;
+    }
+
+    .auth-name {
+        font-size: 17px;
+    }
+
+    .brand-s,
+    .brand-w {
+        font-size: 20px;
+    }
+
+    .home-btn {
+        padding: 7px 14px;
+        font-size: 13px;
+    }
+
+    .auth-container {
+        width: 90%;
+        padding: 35px 22px;
+        border-radius: 20px;
+    }
+
+    .auth-container h2 {
+        font-size: 23px;
+        margin-bottom: 20px;
+    }
+
+    .auth-container input {
+        padding: 13px 15px;
+        font-size: 14px;
+    }
+
+    .auth-container button {
+        padding: 13px;
+        font-size: 14px;
+    }
+
+    .auth-container p {
+        font-size: 13px;
+    }
+
+    body {
+        padding-top: 70px;
+        overflow-x: hidden;
+    }
+
+    body::before {
+        width: 250px;
+        height: 250px;
+        filter: blur(120px);
+    }
+}
+
+
+/* Small Mobile Devices */
+@media (max-width: 360px) {
+
+    .auth-navbar {
+        padding: 10px 4%;
+    }
+
+    .auth-logo {
+        width: 30px;
+    }
+
+    .auth-name {
+        font-size: 15px;
+    }
+
+    .brand-s,
+    .brand-w {
+        font-size: 18px;
+    }
+
+    .home-btn {
+        padding: 6px 10px;
+        font-size: 12px;
+    }
+
+    .auth-container {
+        width: 92%;
+        padding: 30px 18px;
+    }
+
+    .auth-container h2 {
+        font-size: 21px;
+    }
+
+    .auth-container input {
+        padding: 12px 14px;
+    }
+}
+
+
+/* Landscape Mobile */
+@media (max-height: 600px) and (orientation: landscape) {
+
+    body {
+        align-items: flex-start;
+        padding-top: 100px;
+        padding-bottom: 30px;
+        overflow-y: auto;
+    }
+
+    .auth-container {
+        margin: 20px 0;
+    }
+
+}
